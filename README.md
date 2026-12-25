@@ -5,12 +5,15 @@
   </picture>
 </a>
 
-# Qwen3-ASR Cantonese (Hong Kong)
+# Qwen3-ASR Cantonese (Hong Kong): Cantonese ASR model
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue)](https://huggingface.co/koelony)
 [![Live demo](https://img.shields.io/badge/Live%20demo-demo.koelony.com-d0201a)](https://demo.koelony.com)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Buy Me a Lemon Tea](https://img.shields.io/badge/%F0%9F%8D%8B%20Buy%20Me%20a%20Lemon%20Tea-ffdd00)](https://buymeacoffee.com/joe2643)
+
+Open-weight **Cantonese speech-to-text (ASR) models** for Hong Kong Cantonese mixed with English.
+香港廣東話（粵語）語音識別模型，支援中英夾雜，將語音轉做文字。
 
 Fine-tunes of [`Qwen/Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) and
 [`Qwen/Qwen3-ASR-0.6B`](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) for **Hong Kong colloquial Cantonese with English
@@ -40,7 +43,7 @@ app itself is no longer part of this repository.
 | Hugging Face repo | Format | Size | Runtime / target |
 |---|---|---:|---|
 | [`koelony/Qwen3-ASR-1.7B-Cantonese-HK`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK) | BF16 (`safetensors`) + `comfyui/` single-file | 4.08 GB | `transformers`, `qwen-asr`, vLLM, [ComfyUI-Drama3](https://github.com/PedroMarinhoDev/ComfyUI-Drama3) |
-| [`koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF) | GGUF `Q4_K_M` / `Q6_K` / `Q6_K_H` / `Q8_0` + `mmproj-Q8_0`, plus [`transcribe-cpp/`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF/tree/main/transcribe-cpp) single-file GGUF | 1.1–1.8 GB + 356 MB (`transcribe-cpp/`: 1.3–2.2 GB) | `llama.cpp` (`llama-server`), [OraType](https://github.com/sennett-lau/oratype); also compatible with [`transcribe.cpp`](https://github.com/handy-computer/transcribe.cpp) / [Hex](https://github.com/anomalyco/hex) (macOS) |
+| [`koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF) | GGUF `Q4_K_M` / `Q6_K` / `Q6_K_H` / `Q8_0` + `mmproj-Q8_0`, plus [`transcribe-cpp/`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-GGUF/tree/main/transcribe-cpp) single-file GGUF | 1.1–1.8 GB + 356 MB (`transcribe-cpp/`: 1.3–2.2 GB) | `llama.cpp` (`llama-server`), [Munia](https://github.com/koelony/munia); also compatible with [`transcribe.cpp`](https://github.com/handy-computer/transcribe.cpp) / [Hex](https://github.com/anomalyco/hex) (macOS) |
 | [`koelony/Qwen3-ASR-1.7B-Cantonese-HK-FP8`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-FP8) | FP8 W8A8 (`compressed-tensors`) | 2.67 GB | vLLM (`FP8_DYNAMIC`, larger KV-cache headroom) |
 | [`koelony/Qwen3-ASR-1.7B-Cantonese-HK-NVFP4`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK-NVFP4) | NVFP4A16 (`compressed-tensors`) | 2.05 GB | vLLM (fastest GPU throughput, smallest VRAM) |
 | [`koelony/Qwen3-ASR-0.6B-Cantonese-HK`](https://huggingface.co/koelony/Qwen3-ASR-0.6B-Cantonese-HK) | 0.6B BF16 (`safetensors`) | 1.56 GB | `transformers`, `qwen-asr`, vLLM |
@@ -83,14 +86,14 @@ Hotword context, 210-clip stress suite (70 clips per condition):
 
 ### 0.6B
 
-| Test set | Stock `Qwen3-ASR-0.6B` | **0.6B fine-tune** | 1.7B v2, for comparison |
+| Test set | Stock `Qwen3-ASR-0.6B` | **0.6B fine-tune** | 1.7B v2.1, for comparison |
 |---|---:|---:|---:|
-| FLEURS (`yue_hant_hk`) | 6.10% | **5.70%** | 3.95% |
-| Common Voice `yue` | 6.84% | **5.12%** | 3.86% |
-| Common Voice 23 `zh-HK` | 9.55% | **6.44%** | 5.09% |
-| MDCC | 5.45% | **3.29%** | 2.49% |
+| FLEURS (`yue_hant_hk`) | 6.10% | **5.70%** | 3.89% |
+| Common Voice `yue` | 6.84% | **5.12%** | 3.94% |
+| Common Voice 23 `zh-HK` | 9.55% | **6.44%** | 5.02% |
+| MDCC | 5.45% | **3.29%** | 2.47% |
 | LegCo (HK Legislative Council) | 8.81% | **7.62%** | 7.16% |
-| MCE (Cantonese–English code-switching) | 15.52% | **6.98%** | 5.62% |
+| MCE (Cantonese–English code-switching) | 15.52% | **6.98%** | 5.52% |
 
 Hotword context, 210-clip stress suite. Parrot rate is how often the model writes a hotword that was not spoken.
 
@@ -268,8 +271,10 @@ The table above is for 1.7B. The 0.6B model has one version so far, released 202
 
 ## Used by
 
-- [OraType](https://github.com/sennett-lau/oratype): free, open-source voice typing for macOS. It ships the GGUF
-  `Q6_K` (v2) with the `mmproj-Q8_0` encoder as its built-in speech model for Cantonese.
+- [Munia](https://koelony.com/munia/) ([GitHub](https://github.com/koelony/munia)): free, open-source voice typing for
+  macOS, Windows and Android. Its built-in Cantonese speech model on macOS is the GGUF `Q6_K` with the `mmproj-Q8_0` encoder.
+- [Koel](https://koelony.com/koel/) ([GitHub](https://github.com/koelony/koel)): a Chrome extension that turns Cantonese
+  voice messages in WhatsApp Web into text, using the 0.6B ONNX export.
 
 ## Support
 
