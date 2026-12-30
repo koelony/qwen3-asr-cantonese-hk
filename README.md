@@ -54,6 +54,8 @@ app itself is no longer part of this repository.
 Character error rate, greedy decoding, BF16 `transformers`, language forced to Cantonese. Before scoring, text is
 converted to Simplified (OpenCC `t2s`), numbers are normalised and spaces removed.
 
+> **Browser demo:** To try the quantized **0.6B INT8 ONNX** model directly in your browser (distinct from the BF16 benchmark tables below), open the [Live Demo (`0.6B INT8 ONNX`)](https://demo.koelony.com/en/).
+
 ### 1.7B
 
 | Test set | Stock `Qwen3-ASR-1.7B` | v1 | v2 | **v2.1 (current)** | `whisper-large-v3` |
